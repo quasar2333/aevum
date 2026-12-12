@@ -2,7 +2,7 @@
 import json, zipfile
 from sdk import root,versions,cache
 res=root.parent/'src/main/resources'
-release='0.15.0-alpha.1'
+release='0.15.0-alpha.2'
 
 def crystal():
     # Two quartz hoops with an inset eight-facet lens and suspension crown.
@@ -119,8 +119,12 @@ def resources(v,src):
         if file.is_file() and (f<=52 or 'lang' in file.parts):
             files[file.relative_to(res).as_posix()]=file.read_bytes()
     if f>=53:
+        # A 2x2 opaque white texel source for emissive vertex colours.
+        files['assets/aevum/textures/misc/light.png']=bytes.fromhex('89504e470d0a1a0a0000000d494844520000000200000002080600000072b60d240000000e49444154789c63f80f050c3006008f820ff13ca556510000000049454e44ae426082')
         files['assets/aevum/models/item/chronometer.json']=crystal()
         if f>=54:
             files['assets/aevum/items/chronometer.json']={'model':{'type':'minecraft:model','model':'aevum:item/chronometer'}}
         lens(f,files)
+        from optical_resources import add
+        add(f,files)
     return files

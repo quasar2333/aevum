@@ -11,5 +11,5 @@ abstract class CameraEffects {
     @Inject(method="bobView",at=@At("HEAD"),cancellable=true)
     private void aevum$walk(CallbackInfo ci){if(ClientTime.frozen())ci.cancel();}
     @Inject(method="renderLevel",at=@At("RETURN"))
-    private void aevum$render(CallbackInfo ci){Lens.render();}
+    private void aevum$render(CallbackInfo ci){LocalPass.endEye();Dial.renderHand();}
 }

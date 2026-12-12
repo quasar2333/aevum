@@ -30,49 +30,36 @@ def build_client(p,f,edit,patch,template):
         edit('client/FieldMotion','.getPosition()', '.position()')
     if f>=62:
         edit('mixin/client/ViewMix','method="setup"','method="alignWithEntity"')
-        edit('mixin/client/Projection','method="render"','method="extractRenderState"')
-        for n in ('mixin/client/Projection','client/Dial','client/Lens'):
+        for n in ('client/Lens',):
             edit(n,'GuiGraphics','GuiGraphicsExtractor','g.drawString(', 'g.text(')
     if f>=65:
         edit('client/EyeHistory','.getMainCamera()', '.mainCamera()')
-        edit('mixin/client/Projection','Gui.class','Hud.class')
-        for n in ('client/ClientTime','client/Dial'):
+        for n in ('client/ClientTime',):
             edit(n,'mc.screen','mc.gui.screen()')
         edit('client/FieldMotion','.getMainCamera()', '.mainCamera()')
     if f>=66:
         edit('client/ClientTime','l.oAttackAnim=l.attackAnim=p.swing();','''var swing=(dev.aevum.mixin.SwingAccess)((dev.aevum.mixin.LivingAccess)l).aevum$swing();
             swing.aevum$value(p.swing());swing.aevum$old(p.swing());''')
-    if f>=67:edit('mixin/client/Projection',',net.minecraft.client.DeltaTracker dt','')
     template('mixin/client/RenderAccess')
     if f!=55:template('mixin/client/ChainAccess')
     if f>=56:template('mixin/client/PassAccess')
-    else:
-        edit('client/Lens','import com.mojang.blaze3d.buffers.GpuBuffer;','')
-        if f==55:
-            controls='''chain.process(target,access.aevum$pool(),renderPass->{
-            renderPass.setUniform("InvPV",inv);
-            renderPass.setUniform("Sphere",center.x,center.y,center.z,center.w);
-            renderPass.setUniform("Phase",phase.x,phase.y,phase.z,phase.w);
-            renderPass.setUniform("Motion",motion.x,motion.y,motion.z,motion.w);
-            renderPass.setUniform("Info",info.x,info.y,info.z,info.w);
-        });'''
-        else:
-            controls='''var shader=((ChainAccess)chain).aevum$passes().getFirst().getShader();
-        shader.getUniform("InvPV").set(inv);
-        shader.getUniform("Sphere").set(center.x,center.y,center.z,center.w);
-        shader.getUniform("Phase").set(phase.x,phase.y,phase.z,phase.w);
-        shader.getUniform("Motion").set(motion.x,motion.y,motion.z,motion.w);
-        shader.getUniform("Info").set(info.x,info.y,info.z,info.w);
-        chain.process(target,access.aevum$pool());'''
-        patch('client/Lens',r'// Config layout:.*?chain.process\(target,access.aevum\$pool\(\)\);',controls)
     if f>=61:
-        edit('client/Lens','ResourceLocation','Identifier','camera.getPosition()', 'camera.position()')
+        edit('client/Lens','camera.getPosition()', 'camera.position()')
     if f>=62:
         patch('mixin/client/RenderAccess',r'    @Invoker.*?;\n','')
         patch('client/Lens',r'Matrix4f pv=.*?conjugate\(\)\);','Matrix4f pv=camera.getViewRotationProjectionMatrix(new Matrix4f());')
     if f>=65:
-        edit('client/Dial','||mc.options.hideGui','')
-        edit('client/Lens','mc.getMainRenderTarget()','renderer.mainRenderTarget()','renderer.getMainCamera()','renderer.mainCamera()','encoder.writeToBuffer(gpu.slice(),values);','encoder.writeToBuffer(gpu.slice(),values);\n        encoder.submit();')
+        edit('client/Lens','mc.getMainRenderTarget()','renderer.mainRenderTarget()','renderer.getMainCamera()','renderer.mainCamera()')
     if f>=66:
-        for n in ('client/Lens','mixin/client/PassAccess'):edit(n,'com.mojang.blaze3d.buffers.GpuBuffer','com.mojang.renderpearl.api.buffers.GpuBuffer')
+        edit('mixin/client/PassAccess','com.mojang.blaze3d.buffers.GpuBuffer','com.mojang.renderpearl.api.buffers.GpuBuffer')
     if f>=67:edit('mixin/client/SoundMix','Mth.clamp','Math.clamp')
+    from projection import prepare
+    prepare(p,f,edit,patch,template)
+    from dual import add
+    add(p,f,edit,patch,template)
+    from models import attach
+    attach(p,f,edit,patch,template)
+    from crystal import mesh
+    mesh(p,f,edit,patch,template)
+    from models import observers
+    observers(p,f,edit,patch,template)

@@ -56,4 +56,4 @@ def run(v):
     print(v,'timeline + components + global API + player transactions passed',flush=True)
 
 if __name__=='__main__':
-    for v in sys.argv[1:] or ['1.21.1','1.21.11','26.4']:run(v)
+    for v in sys.argv[1:] or ['1.21.4','1.21.11','26.4']:run(v)

@@ -7,7 +7,7 @@ The Gradle project at the repository root still builds the original 1.20.1 relea
 Use Python 3.9 or later, curl and a JDK 25 installation. Set `JAVA_HOME` to that JDK. Run from the repository root. Each target downloads its own dependencies and compiles for the Java version declared by Minecraft. Keep several GB free for a complete matrix.
 
 ```sh
-python3 ports/build.py 1.21.1 1.21.11 26.4
+python3 ports/build.py 1.21.4 1.21.11 26.4
 python3 ports/verify.py
 ```
 
@@ -28,4 +28,17 @@ Build the three representative versions first. Set `JAVA21_HOME` to JDK 21 and k
 
 The runner creates a temporary world and runs the Forge userdev GameTest target. `fixture.py` appends one test class and one structure to a copy of the release JAR. The combined scenario reuses timeline and transaction tests from the original test source. It exercises local tick gating, scheduled work, rewind, named item components, dimension-wide pause and resume via the Java API, crafting and enchanting with a mock server player. Launch logs remain in `<cache>/<mc>/test.log`. No game library or test helper is embedded in the published mod.
 
-Runtime checks cover three releases. Link checks cannot validate the appearance of a scene, mod compatibility or a real multiplayer connection. See the [test record](../docs/Ports-tests.md) for the exact scope.
+## Client world probe
+
+Use a dedicated build cache. Build the selected JAR first. Set `JAVA21_HOME` to a JDK 21 installation and `AEVUM_ASSETS` to a local Minecraft assets directory with its `indexes` and `objects` trees. The development run used a locally cached index 5. Set `AEVUM_ASSET_INDEX` to the installed index if different. Use a desktop with GPU support.
+
+```sh
+python3 ports/optics_probe.py 1.21.4
+python3 ports/optics_probe.py 1.21.11
+python3 ports/optics_probe.py 26.4
+python3 ports/measure_optics.py ports/build/cache/{1.21.4,1.21.11,26.4}/worldprobe
+```
+
+The probe adds a test-only companion JAR in a temporary game directory and starts a disposable flat world. It runs console commands, sets the test player's visual fire flag, switches camera modes, records PNGs and exits. The mod JAR is unchanged. The optional comparison script uses Pillow and NumPy. Update the directory argument if you set `AEVUM_CACHE`. Check that each sample window covers the intended object in the PNGs. Different FOV settings, GUI scales or external packs can move the objects.
+
+The build now checks for the hand and world replay classes, timeline hooks, dual depth inputs, optional mod integrations and the complete field post chain. Packaging checks alone cannot verify frame quality or interactions with third-party renderers. See the [test record](../docs/Ports-tests.md).
