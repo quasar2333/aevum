@@ -8,6 +8,10 @@
 
 Freeze a campfire while smoke from its neighbour keeps rising. Walk around the edge, rewind the last few seconds, then let the world carry on from the moment you chose.
 
+[Watch the in-game demo · B 站实机演示](https://www.bilibili.com/video/BV16DyczAEA4/) · 00:23 双码头 · 01:00 双人末地龙战 · 01:45 城市回溯
+
+The video combines test captures from 0.9–0.13. The 0.14.0 release adds the Java API and presentation controls.
+
 ![A frozen field under cherry trees, with campfires still burning on either side](docs/media/full.jpg)
 
 ## Try it in a disposable world
