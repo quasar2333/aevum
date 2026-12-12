@@ -1,0 +1,12 @@
+{
+  "parent": "builtin/entity",
+  "gui_light": "front",
+  "textures": { "particle": "minecraft:block/amethyst_block" },
+  "display": {
+    "thirdperson_righthand": {"translation":[0,6,-2],"scale":[0.72,0.72,0.72]},
+    "thirdperson_lefthand": {"translation":[0,6,-2],"scale":[0.72,0.72,0.72]},
+    "ground":{"translation":[0,3,0],"scale":[0.64,0.64,0.64]},
+    "fixed":{"scale":[0.96,0.96,0.96]},
+    "gui":{"rotation":[10,18,0],"scale":[0.97,0.97,0.97]}
+  }
+}

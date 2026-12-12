@@ -1,0 +1,81 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.54'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'java'
+version = '0.14.0'
+group = 'dev.aevum'
+base.archivesName = 'aevum-forge-1.20.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            arg '-mixin.config=aevum.mixins.json'
+            mods {
+                aevum { source sourceSets.main }
+            }
+        }
+        client {
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', file('build/createSrgToMcp/output.srg').absolutePath
+            if (System.getProperty('os.name').contains('Mac')) jvmArg '-XstartOnFirstThread'
+        }
+        server { args '--nogui' }
+        gameTestServer { property 'forge.enabledGameTestNamespaces', 'aevum' }
+    }
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'com.google.guava:guava:31.1-jre'
+    annotationProcessor 'com.google.code.gson:gson:2.10'
+    annotationProcessor 'org.ow2.asm:asm-util:9.8'
+    annotationProcessor 'org.ow2.asm:asm-tree:9.8'
+}
+def shadows = file("$buildDir/mixin/aevum.tsrg")
+def refmap = file("$buildDir/mixin/aevum.refmap.json")
+tasks.named('compileJava', JavaCompile) {
+    dependsOn 'createMcpToSrg'
+    options.encoding = 'UTF-8'
+    options.compilerArgs += [
+        "-AmappingTypes=tsrg",
+        "-AreobfTsrgFile=${tasks.createMcpToSrg.output.get().asFile.absolutePath}".toString(),
+        "-AoutTsrgFile=${shadows.absolutePath}".toString(),
+        "-AoutRefMapFile=${refmap.absolutePath}".toString(),
+        '-AdefaultObfuscationEnv=searge'
+    ]
+    outputs.file(refmap)
+    outputs.file(shadows)
+    doFirst { refmap.parentFile.mkdirs() }
+}
+tasks.named('jar', Jar) {
+    from(refmap)
+    from('LICENSE')
+    exclude 'dev/aevum/TimeTests*', 'data/aevum/structures/lab.nbt'
+    manifest.attributes('MixinConfigs': 'aevum.mixins.json', 'Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+
+// Test code and the empty fixture never ship in the release jar.
+if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('gametestserver') }) {
+    sourceSets.main.java.srcDir 'src/gametest/java'
+    sourceSets.main.resources.srcDir 'src/gametest/resources'
+}
+
+
+// The runtime refmap remaps injection targets, but direct @Shadow field
+// and method references must be remapped in the production bytecode too.
+tasks.matching { it.name == 'reobfJar' }.configureEach {
+    extraMappings.from(shadows)
+}

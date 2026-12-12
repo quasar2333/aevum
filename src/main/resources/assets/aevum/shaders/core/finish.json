@@ -1,0 +1,52 @@
+{
+  "vertex": "aevum:veil",
+  "fragment": "aevum:finish",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
+  "samplers": [
+    {
+      "name": "Source"
+    },
+    {
+      "name": "Light"
+    },
+    {
+      "name": "Previous"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "Phase",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Look",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Pixels",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "vertex": "aevum:veil",
+  "fragment": "aevum:veil",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
+  "samplers": [
+    {
+      "name": "Scene"
+    },
+    {
+      "name": "Depth"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "InvPV",
+      "count": 16,
+      "type": "matrix4x4",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Sphere",
+      "count": 4,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Phase",
+      "count": 4,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Pixels",
+      "count": 2,
+      "type": "float",
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Motion",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Style",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    }
+  ]
+}

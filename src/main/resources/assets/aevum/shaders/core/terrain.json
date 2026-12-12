@@ -1,0 +1,175 @@
+{
+  "vertex": "aevum:terrain",
+  "fragment": "aevum:terrain",
+  "attributes": [
+    "Position",
+    "Color",
+    "UV0",
+    "UV2",
+    "Normal"
+  ],
+  "samplers": [
+    {
+      "name": "Sampler0"
+    },
+    {
+      "name": "Sampler2"
+    },
+    {
+      "name": "Labels"
+    },
+    {
+      "name": "Inside"
+    },
+    {
+      "name": "LocalLight"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "count": 16,
+      "type": "matrix4x4",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "count": 16,
+      "type": "matrix4x4",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ChunkOffset",
+      "count": 3,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ColorModulator",
+      "count": 4,
+      "type": "float",
+      "values": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "FogColor",
+      "count": 4,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "FogStart",
+      "count": 1,
+      "type": "float",
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "FogEnd",
+      "count": 1,
+      "type": "float",
+      "values": [
+        1
+      ]
+    },
+    {
+      "name": "FogShape",
+      "count": 1,
+      "type": "int",
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Origin",
+      "count": 3,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sphere",
+      "count": 4,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Times",
+      "count": 2,
+      "type": "float",
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Threshold",
+      "count": 1,
+      "type": "float",
+      "values": [
+        0
+      ]
+    }
+  ],
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  }
+}

@@ -1,0 +1,45 @@
+Aevum 0.14.0, two local development clients, Forge 47.4.10
+
+Server commands and return codes
+/aevum freeze none 5 ~ ~ ~ 1
+/aevum freeze full 4 0
+/aevum effects shell 0.75 false 1
+/aevum effects tint 0.6 true 1
+/aevum effects full 0.8 false 1
+/aevum play 1
+/aevum speed 0.25 1
+/aevum speed 2 1
+/aevum stop instant 1
+/aevum rewind 2 1 1
+/aevum clear 1
+
+Observed state changes in order, with consecutive duplicates suppressed.
+Values are radius, rate and presentation options.
+
+Host
+clear
+5 0.0 Visuals[style=NONE, intensity=0.0, sound=false]
+5 0.0 Visuals[style=SHELL, intensity=0.75, sound=false]
+5 0.0 Visuals[style=TINT, intensity=0.6, sound=true]
+5 0.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 1.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 0.25 Visuals[style=FULL, intensity=0.8, sound=false]
+5 2.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 0.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 -1.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 0.0 Visuals[style=FULL, intensity=0.8, sound=false]
+clear
+
+Guest
+clear
+5 0.0 Visuals[style=NONE, intensity=0.0, sound=false]
+5 0.0 Visuals[style=SHELL, intensity=0.75, sound=false]
+5 0.0 Visuals[style=TINT, intensity=0.6, sound=true]
+5 0.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 1.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 0.25 Visuals[style=FULL, intensity=0.8, sound=false]
+5 2.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 0.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 -1.0 Visuals[style=FULL, intensity=0.8, sound=false]
+5 0.0 Visuals[style=FULL, intensity=0.8, sound=false]
+clear

@@ -1,0 +1,66 @@
+{
+  "vertex": "aevum:veil",
+  "fragment": "aevum:echo",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
+  "samplers": [
+    {
+      "name": "Film"
+    },
+    {
+      "name": "Adjacent"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "Phase",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Pixels",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Playback",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Fraction",
+      "count": 1,
+      "type": "float",
+      "values": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "vertex": "aevum:veil",
+  "fragment": "aevum:fringe",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
+  "samplers": [
+    {
+      "name": "LocalDepth"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "InvPV",
+      "count": 16,
+      "type": "matrix4x4",
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Sphere",
+      "count": 4,
+      "type": "float",
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

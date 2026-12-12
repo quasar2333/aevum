@@ -1,0 +1,24 @@
+{
+  "vertex": "aevum:veil",
+  "fragment": "aevum:diffusion",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
+  "samplers": [
+    {
+      "name": "InputTex"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "Direction",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0,
+        0
+      ]
+    }
+  ]
+}
