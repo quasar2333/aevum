@@ -2,7 +2,11 @@
 
 # Aevum · 时域
 
-**Local time control for Minecraft Java 1.20.1** · Forge 47.4.10 · Java 17 · Experimental · MIT
+**Local time control for Minecraft Java** · Forge · Experimental · MIT
+
+[0.15.0-alpha.1 · 21 Forge ports](https://github.com/quasar2333/aevum/releases/tag/v0.15.0-alpha.1) · [版本选择与已知差异](docs/Versions.zh-CN.md) · [Build the ports](ports/README.md) · [Test record](docs/Ports-tests.md)
+
+The original build is **1.20.1 · Forge 47.4.10 · Java 17**. The instructions, visuals and 0.14.0 test results below apply to that build. The new ports use separate JARs. Starting with 1.21.3, the post-processing renderer and keyboard controls have a different feature set.
 
 [Download 0.14.0](https://github.com/quasar2333/aevum/releases/tag/v0.14.0) · [中文使用手册](docs/Guide.zh-CN.md) · [Commands and Java API](docs/API.md) · [Integration example](examples/TimeSpell.java)
 

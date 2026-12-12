@@ -1,0 +1,132 @@
+{
+  "1.20.2": {
+    "forge": "48.1.0",
+    "meta": "https://piston-meta.mojang.com/v1/packages/4fef343524a8b6120fac46c841bbdb010bcb7074/1.20.2.json",
+    "sha1": "4fef343524a8b6120fac46c841bbdb010bcb7074",
+    "installer": "e15577724cc665f8f7691333c3deb73f317103d8",
+    "pack": {
+      "resource": 18,
+      "data": 18
+    }
+  },
+  "1.20.3": {
+    "forge": "49.0.2",
+    "meta": "https://piston-meta.mojang.com/v1/packages/f29d6d30ed72e39ada3d2fcde3c3ee61f0b42d23/1.20.3.json",
+    "sha1": "f29d6d30ed72e39ada3d2fcde3c3ee61f0b42d23",
+    "installer": "652287f19aed44ad920631c6a62a9a3ffe62fb87"
+  },
+  "1.20.4": {
+    "forge": "49.2.13",
+    "meta": "https://piston-meta.mojang.com/v1/packages/2a73e00c6b7ac239784f0c5c4a2450e5b47f916c/1.20.4.json",
+    "sha1": "2a73e00c6b7ac239784f0c5c4a2450e5b47f916c",
+    "installer": "425dfd59b887e2357c6d0b447e52b94d4b3953ac"
+  },
+  "1.20.6": {
+    "forge": "50.2.15",
+    "meta": "https://piston-meta.mojang.com/v1/packages/72665eac9bc85bb54b50a2d6c820e07ccf2c4113/1.20.6.json",
+    "sha1": "72665eac9bc85bb54b50a2d6c820e07ccf2c4113",
+    "installer": "03318d3332be577db6b363662e9a6170146ec52d"
+  },
+  "1.21": {
+    "forge": "51.0.33",
+    "meta": "https://piston-meta.mojang.com/v1/packages/54a701286f1497d9781f97095f3b5ad0bf027c4d/1.21.json",
+    "sha1": "54a701286f1497d9781f97095f3b5ad0bf027c4d",
+    "installer": "5249b3c3ca3d9a2cb8a8d321e3eef67ca64af85f"
+  },
+  "1.21.1": {
+    "forge": "52.1.21",
+    "meta": "https://piston-meta.mojang.com/v1/packages/c3450e3aea95635510c29b470bb2b720023876e5/1.21.1.json",
+    "sha1": "c3450e3aea95635510c29b470bb2b720023876e5",
+    "installer": "622de5b8d38255a9d5d5dc7ade41aced78bbabdb"
+  },
+  "1.21.3": {
+    "forge": "53.1.16",
+    "meta": "https://piston-meta.mojang.com/v1/packages/e6ab06dc5d2bfd9e2e9cb1b7fe718246b79db670/1.21.3.json",
+    "sha1": "e6ab06dc5d2bfd9e2e9cb1b7fe718246b79db670",
+    "installer": "85c7016e39cb2d5149f8fc1600c149caf7abb047"
+  },
+  "1.21.4": {
+    "forge": "54.1.22",
+    "meta": "https://piston-meta.mojang.com/v1/packages/f667453e874c99bf190dc5c4233def1e66cc1aa0/1.21.4.json",
+    "sha1": "f667453e874c99bf190dc5c4233def1e66cc1aa0",
+    "installer": "c445499201106cd56123029315a8e53228ea677b"
+  },
+  "1.21.5": {
+    "forge": "55.1.18",
+    "meta": "https://piston-meta.mojang.com/v1/packages/8d3aa4869773883e9fc2e486cf2547194cff444c/1.21.5.json",
+    "sha1": "8d3aa4869773883e9fc2e486cf2547194cff444c",
+    "installer": "f96f6aac412bb752de40ffeb7289e346c9ef8cd7"
+  },
+  "1.21.6": {
+    "forge": "56.0.9",
+    "meta": "https://piston-meta.mojang.com/v1/packages/9cecb1123b117baef412745c7b783dc152cec0ae/1.21.6.json",
+    "sha1": "9cecb1123b117baef412745c7b783dc152cec0ae",
+    "installer": "85c544e401730e643ec96585fcf012422e90dd62"
+  },
+  "1.21.7": {
+    "forge": "57.0.3",
+    "meta": "https://piston-meta.mojang.com/v1/packages/226edc49a34d153ba85aa08abbe117b9bbcbe796/1.21.7.json",
+    "sha1": "226edc49a34d153ba85aa08abbe117b9bbcbe796",
+    "installer": "ee3f98d48df31ca7462bdbc6d09bc1d23273a45a"
+  },
+  "1.21.8": {
+    "forge": "58.1.26",
+    "meta": "https://piston-meta.mojang.com/v1/packages/87eec4007b40f5ce0bd07dc225efe6105655182c/1.21.8.json",
+    "sha1": "87eec4007b40f5ce0bd07dc225efe6105655182c",
+    "installer": "0b6c40f8a434391511df081bdc9def4451223a83"
+  },
+  "1.21.9": {
+    "forge": "59.0.5",
+    "meta": "https://piston-meta.mojang.com/v1/packages/660fcdf3c1dcbf8df054b494d60c5f3a0a4b6c78/1.21.9.json",
+    "sha1": "660fcdf3c1dcbf8df054b494d60c5f3a0a4b6c78",
+    "installer": "fb3387dce1ef5a71d99fd46653388fc068c46388"
+  },
+  "1.21.10": {
+    "forge": "60.1.18",
+    "meta": "https://piston-meta.mojang.com/v1/packages/71b12df43a706cc1b20ec9867ed1f1c7e2e662a3/1.21.10.json",
+    "sha1": "71b12df43a706cc1b20ec9867ed1f1c7e2e662a3",
+    "installer": "95051482e9e500fc28a20a22c302e569b44d9d82"
+  },
+  "1.21.11": {
+    "forge": "61.2.5",
+    "meta": "https://piston-meta.mojang.com/v1/packages/0cf08675e8ca56593f47d784776cb6cd39d1fde6/1.21.11.json",
+    "sha1": "0cf08675e8ca56593f47d784776cb6cd39d1fde6",
+    "installer": "74513382a8b92ca003530a4300318d355132b0e1"
+  },
+  "26.1": {
+    "forge": "62.0.9",
+    "meta": "https://piston-meta.mojang.com/v1/packages/fd586a6602775d7cfa68bfddc6047a2b0868ef6a/26.1.json",
+    "sha1": "fd586a6602775d7cfa68bfddc6047a2b0868ef6a",
+    "installer": "c056b14c0f11226a0b6a03ed5e27452310353404"
+  },
+  "26.1.1": {
+    "forge": "63.0.2",
+    "meta": "https://piston-meta.mojang.com/v1/packages/46ff2a0c995667a92401450491326fb9455d2044/26.1.1.json",
+    "sha1": "46ff2a0c995667a92401450491326fb9455d2044",
+    "installer": "e62ae992c27bb98989fbabc70eb627b840bcd168"
+  },
+  "26.1.2": {
+    "forge": "64.1.6",
+    "meta": "https://piston-meta.mojang.com/v1/packages/e8f220e0a86281990a85efb5691d99418186ebfb/26.1.2.json",
+    "sha1": "e8f220e0a86281990a85efb5691d99418186ebfb",
+    "installer": "252bf9802bd95cdcd32d9baec34813e691076fcb"
+  },
+  "26.2": {
+    "forge": "65.1.7",
+    "meta": "https://piston-meta.mojang.com/v1/packages/b8e468c898065999058a254550f4bfd8266ffa89/26.2.json",
+    "sha1": "b8e468c898065999058a254550f4bfd8266ffa89",
+    "installer": "469bf1cc8e3dcae8518d3d30e567458bdce27d1c"
+  },
+  "26.3": {
+    "forge": "66.1.11",
+    "meta": "https://piston-meta.mojang.com/v1/packages/a49f7d618fe9028d0a983d6dc24c8194b0e5dfb7/26.3.json",
+    "sha1": "a49f7d618fe9028d0a983d6dc24c8194b0e5dfb7",
+    "installer": "d36b24ba814f092978bdbb4107bf6b06dc4fd8f4"
+  },
+  "26.4": {
+    "forge": "67.0.4",
+    "meta": "https://piston-meta.mojang.com/v1/packages/3a6156214e8e872d28b5b9e8a0ec6d668db7508c/26.4.json",
+    "sha1": "3a6156214e8e872d28b5b9e8a0ec6d668db7508c",
+    "installer": "763ea8b0f7f33a5c282fddfa14adf0133057ec0c"
+  }
+}
